@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		34FE5C4C2F888F3400EE324E /* CraFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CraFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		344612502F8A1477006C1870 /* CraFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = CraFit.app; path = "/Users/bakedrice14/apple-developer-academy/CraFit/CraFit/build/Debug-iphoneos/CraFit.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,16 +33,7 @@
 			isa = PBXGroup;
 			children = (
 				34FE5C4E2F888F3400EE324E /* CraFit */,
-				34FE5C4D2F888F3400EE324E /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		34FE5C4D2F888F3400EE324E /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				34FE5C4C2F888F3400EE324E /* CraFit.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -67,7 +58,7 @@
 			packageProductDependencies = (
 			);
 			productName = CraFit;
-			productReference = 34FE5C4C2F888F3400EE324E /* CraFit.app */;
+			productReference = 344612502F8A1477006C1870 /* CraFit.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -95,7 +86,7 @@
 			mainGroup = 34FE5C432F888F3400EE324E;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 34FE5C4D2F888F3400EE324E /* Products */;
+			productRefGroup = 34FE5C432F888F3400EE324E;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
