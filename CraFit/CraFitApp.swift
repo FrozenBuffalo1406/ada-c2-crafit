@@ -9,9 +9,18 @@ import SwiftUI
 
 @main
 struct CraFitApp: App {
+    @State private var hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if hasCompletedOnboarding {
+                ContentView()
+            } else {
+                OnboardingView()
+                    .onAppear {
+                        UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
+                    }
+            }
         }
     }
 }

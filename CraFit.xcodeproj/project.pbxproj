@@ -7,7 +7,8 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		344612502F8A1477006C1870 /* CraFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = CraFit.app; path = "/Users/bakedrice14/apple-developer-academy/CraFit/CraFit/build/Debug-iphoneos/CraFit.app"; sourceTree = "<absolute>"; };
+		3445193A2F8DF9EF0035E506 /* CraFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CraFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		34F449E52F94A11900FC52A9 /* ARKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ARKit.framework; path = System/Library/Frameworks/ARKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -29,10 +30,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		34F449E42F94A11900FC52A9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				34F449E52F94A11900FC52A9 /* ARKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		34FE5C432F888F3400EE324E = {
 			isa = PBXGroup;
 			children = (
 				34FE5C4E2F888F3400EE324E /* CraFit */,
+				3445193A2F8DF9EF0035E506 /* CraFit.app */,
+				34F449E42F94A11900FC52A9 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,7 +69,7 @@
 			packageProductDependencies = (
 			);
 			productName = CraFit;
-			productReference = 344612502F8A1477006C1870 /* CraFit.app */;
+			productReference = 3445193A2F8DF9EF0035E506 /* CraFit.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -242,13 +253,19 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5XJR2ZN5DH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses the camera for AR experience to track objects and help distract you from food cravings.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "This app uses the Motion to track steps and help distract you from craving foods";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = I;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -273,13 +290,19 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5XJR2ZN5DH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app uses the camera for AR experience to track objects and help distract you from food cravings.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "This app uses the Motion to track steps and help distract you from craving foods";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = I;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
