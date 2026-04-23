@@ -11,7 +11,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("CraFit")
                         .font(CraFitFont.largeTitle.font)
-                        .foregroundColor(.primaryOrange)
+                        .foregroundColor(.primaryBackground)
                     
                     Text("Fight Food Cravings")
                         .font(CraFitFont.headline.font)
@@ -31,7 +31,7 @@ struct HomeView: View {
                 VStack(spacing: 16) {
                     Image(systemName: "figure.run")
                         .font(.system(size: 80))
-                        .foregroundColor(.primaryOrange)
+                        .foregroundColor(.primaryBackground)
                         .padding(.bottom, 8)
                     
                     Text("Ready to get moving?")
@@ -53,7 +53,7 @@ struct HomeView: View {
                     .padding(.vertical, 18)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Color.primaryOrange)
+                .tint(Color.primaryBackground)
                 .fullScreenCover(isPresented: $showDistraction) {
                     DistractionView(showHome: $showDistraction)
                 }

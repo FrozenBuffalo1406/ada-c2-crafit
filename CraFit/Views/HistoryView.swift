@@ -29,7 +29,7 @@ struct HistoryView: View {
         HStack {
             Text("History")
                 .font(CraFitFont.largeTitle.font)
-                .foregroundColor(.primaryOrange)
+                .foregroundColor(.primaryBackground)
             
             Spacer()
         }
@@ -51,7 +51,7 @@ struct HistoryView: View {
         ScrollView {
             LazyVStack(spacing: 12) {
                 ForEach(viewModel.historyItems) { item in
-                    HistoryCardView(item: item)
+                    HistoryCard(item: item)
                 }
             }
             .padding(.horizontal, 16)
@@ -65,7 +65,7 @@ struct HistoryView: View {
             
             Image(systemName: "tray")
                 .font(.system(size: 60))
-                .foregroundColor(.primaryOrange.opacity(0.5))
+                .foregroundColor(.primaryBackground.opacity(0.5))
                 .padding(.bottom, 8)
             
             Text(viewModel.emptyMessage)

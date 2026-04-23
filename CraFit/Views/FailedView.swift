@@ -14,7 +14,7 @@ struct FailedView: View {
                 
                 Image(systemName: "heart.fill")
                     .font(.system(size: 100))
-                    .foregroundColor(.statusFailed)
+                    .foregroundColor(.buttonPrimary)
                 
                 Text("It's Okay!")
                     .font(CraFitFont.title.font)
@@ -37,7 +37,7 @@ struct FailedView: View {
                             .padding(.vertical, 18)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(Color.statusFailed)
+                    .tint(Color.buttonPrimary)
                     
                     Button {
                         showHome = false
@@ -45,6 +45,7 @@ struct FailedView: View {
                         Text("Back to Home")
                             .font(CraFitFont.button.font)
                             .frame(maxWidth: .infinity)
+                            .foregroundStyle(.buttonPrimary)
                             .padding(.vertical, 18)
                     }
                     .buttonStyle(.bordered)

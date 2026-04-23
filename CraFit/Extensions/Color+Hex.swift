@@ -28,9 +28,10 @@ extension Color {
 }
 
 extension Color {
-    static let primaryOrange = Color(hex: "E8B059")
+    static let primaryBackground = Color(hex: "E8B059")
+    static let secondaryBackground = Color (hex: "36454F")
     static let complementary = Color(hex: "175FA6")
     static let statusSuccess = Color(hex: "34C759")
-    static let statusFailed = Color(hex: "FF3B30")
+    static let statusFailed = Color(hex: "E86A59")
     static let statusFuture = Color(hex: "8E8E93")
 }

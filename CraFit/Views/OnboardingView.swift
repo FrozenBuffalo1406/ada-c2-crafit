@@ -84,14 +84,14 @@ struct WelcomePage: View {
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
-            Image(systemName: "fork.knife.circle.fill").font(.system(size: 100)).foregroundColor(.primaryOrange)
+            Image(systemName: "fork.knife.circle.fill").font(.system(size: 100)).foregroundColor(.primaryBackground)
             VStack(spacing: 16) {
                 Text("Welcome to CraFit").font(.largeTitle).fontWeight(.bold)
                 Text("Fight cravings with AR!").font(.body).foregroundColor(.secondary).multilineTextAlignment(.center)
             }
             Spacer()
             Button(action: onNext) { Text("Get Started").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 18) }
-                .buttonStyle(.borderedProminent).tint(Color.primaryOrange)
+                .buttonStyle(.borderedProminent).tint(Color.primaryBackground)
                 .padding(.horizontal, 32).padding(.bottom, 48)
         }
     }
@@ -103,7 +103,7 @@ struct CravingTimePage: View {
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
-            Image(systemName: "clock.fill").font(.system(size: 80)).foregroundColor(.primaryOrange)
+            Image(systemName: "clock.fill").font(.system(size: 80)).foregroundColor(.primaryBackground)
             VStack(spacing: 16) {
                 Text("When do cravings usually hit?").font(.title2).fontWeight(.bold)
                 Text("Set a reminder time").font(.body).foregroundColor(.secondary).multilineTextAlignment(.center)
@@ -111,7 +111,7 @@ struct CravingTimePage: View {
             DatePicker("Time", selection: $cravingTime, displayedComponents: .hourAndMinute).datePickerStyle(.wheel).frame(height: 150)
             Spacer()
             Button(action: onNext) { Text("Continue").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 18) }
-                .buttonStyle(.borderedProminent).tint(Color.primaryOrange)
+                .buttonStyle(.borderedProminent).tint(Color.primaryBackground)
                 .padding(.horizontal, 32).padding(.bottom, 48)
         }
     }
@@ -128,7 +128,7 @@ struct PermissionPage: View {
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
-            Image(systemName: icon).font(.system(size: 80)).foregroundColor(.primaryOrange)
+            Image(systemName: icon).font(.system(size: 80)).foregroundColor(.primaryBackground)
             VStack(spacing: 16) {
                 Text(title).font(.title2).fontWeight(.bold)
                 Text(description).font(.body).foregroundColor(.secondary).multilineTextAlignment(.center)
@@ -137,7 +137,7 @@ struct PermissionPage: View {
             Spacer()
             VStack(spacing: 16) {
                 Button(action: onAction) { Text(actionName).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 18) }
-                    .buttonStyle(.borderedProminent).tint(Color.primaryOrange)
+                    .buttonStyle(.borderedProminent).tint(Color.primaryBackground)
                 if isGranted {
                     Button(action: onNext) { Text("Continue").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 18) }
                         .buttonStyle(.bordered)
@@ -152,7 +152,7 @@ struct CompletionPage: View {
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
-            Image(systemName: "checkmark.seal.fill").font(.system(size: 100)).foregroundColor(.primaryOrange)
+            Image(systemName: "checkmark.seal.fill").font(.system(size: 100)).foregroundColor(.primaryBackground)
             VStack(spacing: 16) {
                 Text("You're All Set!").font(.largeTitle).fontWeight(.bold)
                 Text("Ready to fight cravings!").font(.body).foregroundColor(.secondary)
@@ -161,7 +161,7 @@ struct CompletionPage: View {
             Button { navigateToHome = true } label: {
                 Text("Start Using CraFit").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 18)
             }
-            .buttonStyle(.borderedProminent).tint(Color.primaryOrange)
+            .buttonStyle(.borderedProminent).tint(Color.primaryBackground)
             .padding(.horizontal, 32).padding(.bottom, 48)
         }
     }

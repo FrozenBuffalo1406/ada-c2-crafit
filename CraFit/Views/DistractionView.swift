@@ -1,4 +1,5 @@
 import SwiftUI
+import ARKit
 
 struct DistractionView: View {
     @Environment(\.dismiss) private var dismiss
@@ -10,6 +11,12 @@ struct DistractionView: View {
     @State private var showSucceed: Bool = false
     @State private var showFailed: Bool = false
     @State private var directionHint: String = "Look around..."
+    @State private var showToast: Bool = false
+    @State private var toastMessage: String = ""
+    
+    private var hasLiDAR: Bool {
+        ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
+    }
     
     var body: some View {
         ZStack {
@@ -20,7 +27,15 @@ struct DistractionView: View {
                 },
                 onStepCountChanged: { steps in
                     viewModel.steps = steps
-                }
+                },
+                onMilestone: { message in
+                    toastMessage = message
+                    showToast = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        showToast = false
+                    }
+                },
+                hasLiDAR: hasLiDAR
             )
             .ignoresSafeArea()
             .onTapGesture {
@@ -29,8 +44,10 @@ struct DistractionView: View {
             
             VStack {
                 HStack {
-                    Spacer()
                     directionHintView
+                        .padding()
+                    Spacer()
+                    giveUpButton
                         .padding()
                 }
                 Spacer()
@@ -50,6 +67,21 @@ struct DistractionView: View {
                     }
                     Spacer()
                 }
+            }
+            
+            if showToast {
+                VStack {
+                    Spacer()
+                    Text(toastMessage)
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .padding()
+                        .background(Color.black.opacity(0.8))
+                        .cornerRadius(12)
+                        .padding(.bottom, 120)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .animation(.spring(response: 0.3, dampingFraction: 0.8), value: showToast)
             }
         }
         .onAppear {
@@ -123,6 +155,47 @@ struct DistractionView: View {
         .padding(.vertical, 10)
         .background(.ultraThinMaterial)
         .clipShape(Capsule())
+    }
+    
+    private func handleGiveUp() {
+        if buttonExpanded {
+            showFailed = true
+            giveUpTaps = 0
+        } else {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                buttonExpanded = true
+            }
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [self] in
+                if buttonExpanded {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                        buttonExpanded = false
+                    }
+                }
+            }
+        }
+    }
+    
+    var giveUpButton: some View {
+        Button(action: handleGiveUp) {
+            if !buttonExpanded {
+                Image(systemName: "xmark")
+                    .font(.system(size: 18, weight: .bold))
+                    .frame(width: 44, height: 44)
+            } else {
+                VStack(spacing: 4) {
+                    Text("Give up")
+                        .font(.body)
+                        .fontWeight(.bold)
+                    
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+            }
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(Color.primaryBackground)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: buttonExpanded)
     }
 }
 

@@ -16,7 +16,7 @@ struct ContentView: View {
                     Image(systemName: "book")
                     Text("History")
                 }.tag(1)
-        }.tint(Color.primaryOrange)
+        }.tint(Color.primaryBackground)
     }
 }
 

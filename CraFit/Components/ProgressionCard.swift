@@ -36,11 +36,11 @@ struct ProgressionCard: View {
                     progress: stepsProgress,
                     goal: stepsGoal,
                     isExpanded: isExpanded,
-                    circleColor: Color.primaryOrange
+                    circleColor: Color.primaryBackground
                 )
                 
                 ProgressionCircle(
-                    title: "Objects",
+                    title: "",
                     value: "\(objectsFound)",
                     progress: objectsProgress,
                     goal: objectsGoal,
@@ -58,7 +58,7 @@ struct ProgressionCard: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: isExpanded ? 28 : 16)
-                .stroke(Color.primaryOrange.opacity(0.5), lineWidth: 2)
+                .stroke(Color.primaryBackground.opacity(0.5), lineWidth: 2)
         )
         .shadow(color: .black.opacity(0.15), radius: isExpanded ? 14 : 8, x: 0, y: isExpanded ? 8 : 4)
     }

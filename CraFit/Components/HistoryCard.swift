@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct HistoryCardView: View {
+struct HistoryCard: View {
     let item: TrackNode
     
     var body: some View {
@@ -69,7 +69,7 @@ struct HistoryCardView: View {
 }
 
 #Preview {
-    HistoryCardView(item: TrackNode(
+    HistoryCard(item: TrackNode(
         time: "06:00",
         status: TrackStatus.success,
         description: "Hydration Check",
